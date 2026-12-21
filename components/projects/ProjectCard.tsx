@@ -23,7 +23,7 @@ export default function ProjectCard({ items }: { items: ProjectCardDetils }) {
           />
         </Link>
       </div>
-      <div className="flex flex-col gap-5 px-4">
+      <div className="flex flex-col gap-5 px-4 mb-5">
         <h2 className="text-center text-3xl font-bold py-1">{items.title}</h2>
         <p className="text-base text-justify py-1">{items.description}</p>
       </div>
@@ -38,7 +38,7 @@ export default function ProjectCard({ items }: { items: ProjectCardDetils }) {
         <div className="my-2 flex gap-2">
           <Link href={items.gitUrl}>
             <Image
-              src="/icons8-github-100.png"
+              src="/socialIcon/icons8-github-100.png"
               alt="git"
               width={50}
               height={50}
@@ -47,7 +47,7 @@ export default function ProjectCard({ items }: { items: ProjectCardDetils }) {
           {items.vercelUrl && (
             <Link href={items.vercelUrl}>
               <Image
-                src="/icons8-vercel-100.png"
+                src="/socialIcon/icons8-vercel-100.png"
                 alt="vercel"
                 width={50}
                 height={50}

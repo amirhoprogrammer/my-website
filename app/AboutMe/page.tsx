@@ -1,5 +1,6 @@
+import Histories from "@/components/Histories/page";
 import Image from "next/image";
-import Histories from "./Histories/page";
+
 export default function AboutMe() {
   return (
     <div>
@@ -19,7 +20,7 @@ export default function AboutMe() {
           </div>
           <div className="flex w-[30%]">
             <Image
-              src={"/profile.png"}
+              src={"/profile/profile.png"}
               alt={"amirhossein aminnegareshi"}
               height={200}
               width={200}

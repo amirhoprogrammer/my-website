@@ -30,7 +30,7 @@ export default function History({
     >
       <div className="flex flex-col">
         <div className="flex gap-5 items-center justify-center">
-          <span className="bg-history rounded-full w-2.5 h-2.5"></span>
+          <span className="bg-warning/80 rounded-full w-2.5 h-2.5"></span>
           <h2 className="text-2xl">{items.title}</h2>
           <h4 className="text-base">
             {formatDate(items.year, items.month, items.day)}

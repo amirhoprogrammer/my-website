@@ -5,7 +5,7 @@ import "./question.css";
 
 export default function ContactMe() {
   return (
-    <div className="bg-aboutme rounded-2xl flex mt-25 mx-5 question ">
+    <div className="bg-brand rounded-2xl flex mt-25 mx-5 question ">
       <div className="w-[40%] border-r-2 border-black leftside py-4 px-4">
         <Contact />
         <ContactForm />
