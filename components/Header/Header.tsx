@@ -11,7 +11,7 @@ export default function Header() {
         <div className="">
           <Link href="./" className="size-18 relative block lg:size-20">
             <Image
-              src="/Logo/Logo23.png"
+              src="/Logo/logo.png"
               alt="logo"
               fill
               className="rounded-sm"

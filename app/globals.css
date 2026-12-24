@@ -1,139 +1,33 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/*@import "shadcn/tailwind.css";*/
 
-@custom-variant dark (&:is(.dark *));
-
-/* ============================================
-   1) Color Variables - Amirhossein Brand
-   Logo Colors: Navy / Cyan / Blue / Purple
-   ============================================ */
-
-:root {
-  --radius: 0.625rem;
-
-  /* Background */
-  --secondary-bg: #eef3ff;
-
-  /* Brand */
-  --custom-primary: #00bfef;
-  --brand-blue: #006bff;
-  --brand-purple: #713cff;
-
-  --brand-gradient: linear-gradient(
-    110deg,
-    #00d5ff 0%,
-    #006bff 52%,
-    #713cff 100%
-  );
-
-  /* line */
-  --default-line: black;
-
-  /* Primary */
-  --primary: #171717;
-  --primary-hover: #123a76;
-  --primary-foreground: #FAFAFA;
-
-  /* Secondary */
-  --secondary: #F5F5F5;
-  --secondary-foreground: #171717;
-  --tertiary: #f2f5fc;
-
-  /* Muted */
-  --muted: #F5F5F5;
-  --muted-foreground: #737373;
-
-  /* Cards */
-  --card: #FFFFFF;
-  --card-foreground: #0A0A0A;
-  --card-secondary: #f4f7fd;
-  --card-tertiary: #eaf0fa;
-
-  /* Borders */
-  --border: #E5E5E5;
-  --border-secondary: #b9c9e2;
-  --input: #E5E5E5;
-  --ring: #A1A1A1;
-
-  /* Accent */
-  --accent: #F5F5F5;
-  --accent-foreground: #171717;
-
-  /* Status Colors */
-  --destructive: #E7000B;
-  --destructive-foreground: #ffffff;
-
-  --success: #159b75;
-  --success-foreground: #ffffff;
-
-  --warning: #e89a2f;
-  --warning-foreground: #211500;
-
-  --info: #006bff;
-  --info-foreground: #ffffff;
-
-  /* Popover */
-  --popover: #FFFFFF;
-  --popover-foreground: #0A0A0A;
-
-  /* Scrollbar */
-  --scrollbar: #b9c9e2;
-  --scrollbar-hover: #00bfef;
-
-  /* Footer */
-  --footer-bg: #050b1c;
-  --footer-foreground: #eaf4ff;
-  --footer-muted: #91a4c1;
-  --footer-border: #1c3555;
-
-  /* Sidebar */
-  --sidebar: #FAFAFA;
-  --sidebar-foreground: #0A0A0A;
-  --sidebar-primary: #171717;
-  --sidebar-primary-foreground: #FAFAFA;
-  --sidebar-accent: #F5F5F5;
-  --sidebar-accent-foreground: #171717;
-  --sidebar-border: #E5E5E5;
-  --sidebar-ring: #A1A1A1;
-
-  /* Charts */
-  --chart-1: #D4D4D4;
-  --chart-2: #737373;
-  --chart-3: #525252;
-  --chart-4: #404040;
-  --chart-5: #262626;
-  --background: #FFFFFF;
-  --foreground: #0A0A0A;
-
-  /* resume */
-  --resume-1: #26b9ff;
-  --resume-2: #639af1;
-  --resume-3: #8e77d1;
-  --resume-4: #a750a3;
-  --button-resume: #ac266b;
-  /* history */
-  --history-1: #7a3100;
-  --history-2: #ffeace;
-  --history-3: #8f7158;
-}
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, [data-theme="dark"]));
 
 /* ============================================
-   2) Tailwind Theme
+   1) Theme Tokens (Tailwind v4)
    ============================================ */
-
 @theme inline {
+  /* Brand & Accents */
   --color-background: var(--background);
-  --color-secondary-bg: var(--secondary-bg);
   --color-foreground: var(--foreground);
-
+  --color-secondary-bg: var(--secondary-bg);
   --color-default-line: var(--default-line);
 
   --color-brand: var(--custom-primary);
   --color-brand-blue: var(--brand-blue);
   --color-brand-purple: var(--brand-purple);
 
+  /* Surfaces */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-secondary: var(--card-secondary);
+  --color-card-tertiary: var(--card-tertiary);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Controls */
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
@@ -145,19 +39,15 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-card-secondary: var(--card-secondary);
-  --color-card-tertiary: var(--card-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 
   --color-border: var(--border);
   --color-border-secondary: var(--border-secondary);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
+  /* Status */
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
@@ -167,16 +57,12 @@
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
 
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
-  /* Footer */
+  /* Footer & Sidebar */
   --color-footer-bg: var(--footer-bg);
   --color-footer-foreground: var(--footer-foreground);
   --color-footer-muted: var(--footer-muted);
   --color-footer-border: var(--footer-border);
 
-  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -186,94 +72,202 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Charts */
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  /* resume */
+  /* Resume & History */
   --color-resume-1: var(--resume-1);
   --color-resume-2: var(--resume-2);
   --color-resume-3: var(--resume-3);
   --color-resume-4: var(--resume-4);
   --color-button-resume: var(--button-resume);
 
-  /* history */
-  --history-1: var(--history-1);
-  --history-2: var(--history-2);
-  --history-3: var(--history-3);
-
-  /* Radius */
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Radii */
   --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Global Font - Redaction 10 */
-  --font-sans: "Redaction 10", serif;
-  --font-heading: "Redaction 10", serif;
+  /* Fonts */
+  --font-sans: "Redaction 10", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Redaction 10", ui-serif, Georgia, serif;
   --font-redaction: "Redaction 10", serif;
-}
 
-/* ============================================
-   3) Breakpoints
-   ============================================ */
+  /* Breakpoints */
+  --breakpoint-xs: 30rem;
+  --breakpoint-xls: 36.25rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --breakpoint-3xl: 120rem;
 
-@theme {
-  --breakpoint-xs: 30rem; /* 480px  - موبایل بزرگ */
-  --breakpoint-xls: 36.25rem; /* 580px*/
-  --breakpoint-sm: 40rem; /* 640px  */
-  --breakpoint-md: 48rem; /* 768px  - تبلت */
-  --breakpoint-lg: 64rem; /* 1024px - لپ‌تاپ */
-  --breakpoint-xl: 80rem; /* 1280px - دسکتاپ */
-  --breakpoint-2xl: 96rem; /* 1536px - مانیتور بزرگ */
-  --breakpoint-3xl: 120rem; /* 1920px - فول‌اچ‌دی */
-}
-
-@theme {
+  /* Animations */
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
   --animate-infinite-scroll: infinite-scroll 25s linear infinite;
+}
 
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
   }
 }
 
 /* ============================================
-   4) Base Styles
+   2) Default Dark Variables (JS Mastery Inspired)
    ============================================ */
+:root,
+.dark {
+  color-scheme: dark;
+  --radius: 0.75rem;
 
+  /* Core Surfaces */
+  --background: #04060d;
+  --secondary-bg: #080d1a;
+  --foreground: #f8fafc;
+  --default-line: rgba(255, 255, 255, 0.08);
+
+  /* AH Brand Accents */
+  --custom-primary: #00f0ff;
+  --brand-blue: #006bff;
+  --brand-purple: #a855f7;
+  --brand-gradient: linear-gradient(
+    115deg,
+    #00f0ff 0%,
+    #006bff 52%,
+    #a855f7 100%
+  );
+
+  /* Primary / Secondary */
+  --primary: #f8fafc;
+  --primary-hover: #00d5ff;
+  --primary-foreground: #050816;
+
+  --secondary: #0d1324;
+  --secondary-foreground: #e2e8f0;
+  --tertiary: #0b1120;
+
+  --muted: #11182c;
+  --muted-foreground: #94a3b8;
+
+  /* Cards & Popovers */
+  --card: #090e1c;
+  --card-foreground: #f8fafc;
+  --card-secondary: #0d152b;
+  --card-tertiary: #121d3b;
+
+  --popover: #090e1c;
+  --popover-foreground: #f8fafc;
+
+  /* Borders & Rings */
+  --border: rgba(255, 255, 255, 0.09);
+  --border-secondary: rgba(0, 240, 255, 0.22);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #00f0ff;
+
+  /* Accent */
+  --accent: #131c36;
+  --accent-foreground: #f8fafc;
+
+  /* Status */
+  --destructive: #ff6467;
+  --destructive-foreground: #ffffff;
+  --success: #22d3a6;
+  --success-foreground: #031b17;
+  --warning: #ffb84d;
+  --warning-foreground: #241500;
+  --info: #38a9ff;
+  --info-foreground: #031020;
+
+  /* Scrollbar */
+  --scrollbar: #1e2d4d;
+  --scrollbar-hover: #00f0ff;
+
+  /* Footer */
+  --footer-bg: #03050b;
+  --footer-foreground: #e8f1ff;
+  --footer-muted: #94a3b8;
+  --footer-border: rgba(255, 255, 255, 0.08);
+
+  /* Sidebar */
+  --sidebar: #070b16;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #006bff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #101930;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #00f0ff;
+
+  /* Charts */
+  --chart-1: #00f0ff;
+  --chart-2: #006bff;
+  --chart-3: #a855f7;
+  --chart-4: #64748b;
+  --chart-5: #334155;
+
+  /* Resume & History */
+  --resume-1: #00f0ff;
+  --resume-2: #3b82f6;
+  --resume-3: #8b5cf6;
+  --resume-4: #c084fc;
+  --button-resume: #713cff;
+  --history-1: #7a3100;
+  --history-2: #ffeace;
+  --history-3: #8f7158;
+}
+
+/* Optional Light Mode Override */
+.light {
+  color-scheme: light;
+  --background: #ffffff;
+  --secondary-bg: #eef3ff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --border: #e5e5e5;
+  --scrollbar: #b9c9e2;
+  --scrollbar-hover: #00bfef;
+}
+
+/* ============================================
+   3) Base Styles
+   ============================================ */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     line-height: 1.5;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
-
-    font-family: "Redaction 10", serif;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) var(--background);
   }
 
   body {
-    background: var(--background);
+    background-color: var(--background);
     color: var(--foreground);
-    font-family: inherit;
+    font-family: var(--font-sans);
     overflow-x: hidden;
-
-    @apply bg-background text-foreground;
   }
 
   * {
     border-color: var(--border);
-    @apply border-border outline-ring/50;
+    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
   }
 
   ::selection {
@@ -281,38 +275,27 @@
     color: #031020;
   }
 
-  /* ============================================
-   Scrollbar - Firefox + Chromium
-   ============================================ */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
 
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar) var(--background);
-}
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
 
-/* Chrome, Edge, Safari */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar);
+    border-radius: 9999px;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-hover);
+  }
 
-::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-hover);
-}
-
-  /* Container */
   .w90 {
     width: 90%;
-    max-width: 1920px;
+    max-width: 1280px;
     margin: 0 auto;
     padding-inline: 24px;
   }
@@ -320,15 +303,14 @@ html {
   @media (max-width: 29.999rem) {
     .w90 {
       width: 100%;
-      padding-inline: 28px;
+      padding-inline: 20px;
     }
   }
 }
 
 /* ============================================
-   5) Brand Utilities
+   4) Brand & JS Mastery Utilities
    ============================================ */
-
 @layer utilities {
   .text-gradient {
     background: var(--brand-gradient);
@@ -341,109 +323,38 @@ html {
     background: var(--brand-gradient);
   }
 
+  .glass-card {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(7, 11, 22, 0.88) 100%
+    );
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+  }
+
   .border-gradient {
     border: 1px solid transparent;
-    background: linear-gradient(var(--card), var(--card)) padding-box,
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
       var(--brand-gradient) border-box;
   }
 
   .glow-cyan {
-    box-shadow: 0 0 20px rgb(0 213 255 / 20%);
+    box-shadow: 0 0 28px rgba(0, 240, 255, 0.18);
   }
 
   .glow-purple {
-    box-shadow: 0 0 20px rgb(113 60 255 / 20%);
+    box-shadow: 0 0 28px rgba(168, 85, 247, 0.18);
   }
-}
 
-/* ============================================
-   6) Dark Mode - Logo Inspired
-   ============================================ */
-
-.dark {
-  color-scheme: dark;
-
-  /* Background */
-  --background: #0A0A0A;
-  --secondary-bg: #08152b;
-  --foreground: #FAFAFA;
-  /* line */
-  --default-line: black;
-  /*--gray-line : gray-400 ;*/
-
-  /* Brand */
-  --custom-primary: #00d5ff;
-  --brand-blue: #006bff;
-  --brand-purple: #713cff;
-
-  /* Primary */
-  --primary: #E5E5E5;
-  --primary-hover: #009fd0;
-  --primary-foreground: #171717;
-
-  /* Secondary */
-  --secondary: #262626;
-  --secondary-foreground: #FAFAFA;
-  --tertiary: #0c1b34;
-
-  /* Muted */
-  --muted: #262626;
-  --muted-foreground: #A1A1A1;
-
-  /* Cards */
-  --card: #171717;
-  --card-foreground: #FAFAFA;
-  --card-secondary: #0d1d39;
-  --card-tertiary: #122849;
-
-  /* Borders */
-  --border: #FFFFFF1A;
-  --border-secondary: #29496d;
-  --input: #FFFFFF26;
-  --ring: #737373;
-
-  /* Accent */
-  --accent: #262626;
-  --accent-foreground: #FAFAFA;
-
-  /* Status */
-  --destructive: #FF6467;
-  --destructive-foreground: #ffffff;
-  --success: #22d3a6;
-  --success-foreground: #031b17;
-  --warning: #ffb84d;
-  --warning-foreground: #241500;
-  --info: #38a9ff;
-  --info-foreground: #031020;
-
-  /* Popover */
-  --popover: #171717;
-  --popover-foreground: #FAFAFA;
-
-  /* Scrollbar */
-  --scrollbar: #29496d;
-  --scrollbar-hover: #00d5ff;
-
-  /* Footer */
-  --footer-bg: #030817;
-  --footer-foreground: #e8f1ff;
-  --footer-muted: #91a4c1;
-  --footer-border: #172c49;
-
-  /* Sidebar */
-  --sidebar: #171717;
-  --sidebar-foreground: #FAFAFA;
-  --sidebar-primary: #1447E6;
-  --sidebar-primary-foreground: #FAFAFA;
-  --sidebar-accent: #262626;
-  --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-border: #FFFFFF1A;
-  --sidebar-ring: #737373;
-
-  /* Charts */
-  --chart-1: #D4D4D4;
-  --chart-2: #737373;
-  --chart-3: #525252;
-  --chart-4: #404040;
-  --chart-5: #262626;
+  .hero-grid-bg {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14), transparent 55%),
+      radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 45%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
 }
