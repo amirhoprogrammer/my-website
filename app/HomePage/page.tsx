@@ -10,7 +10,7 @@ import Footer from "../../components/Footer/page";
 
 function HomePage() {
   return (
-    <>
+    <div className="hero-grid-bg min-h-screen w-full">
       <Hero slides={sliderData} />
       <About />
       <Certificate />
@@ -19,7 +19,7 @@ function HomePage() {
       <Skills />
       <TechStack />
       <Footer />
-    </>
+    </div>
   );
 }
 

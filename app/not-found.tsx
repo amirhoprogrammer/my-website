@@ -1,17 +1,27 @@
+import Link from "next/link";
+
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center bg-foreground mt-20 mx-5 rounded-2xl py-5">
-      <h1 className="text-9xl font-bold text-command">404</h1>
+    <section className="w90 my-20 flex flex-col items-center justify-center rounded-2xl border border-border bg-card/80 px-6 py-16 text-center backdrop-blur-md">
+      <h1 className="text-gradient text-8xl font-bold tracking-tight sm:text-9xl">
+        404
+      </h1>
 
-      <h2 className="text-3xl font-semibold mt-4 text-white">oh no</h2>
+      <h2 className="mt-4 text-2xl font-semibold text-foreground sm:text-3xl">
+        Page not found
+      </h2>
 
-      <p className="text-white mt-2">
-        it looks you are lost if you go home click this button
+      <p className="mt-2 max-w-md text-sm text-muted-foreground sm:text-base">
+        It looks like you took a wrong turn. Head back to the portfolio home
+        page.
       </p>
 
-      <a href="/" className="mt-6 rounded-lg bg-command px-6 py-3 text-white">
-        home page
-      </a>
-    </div>
+      <Link
+        href="/"
+        className="bg-brand-gradient mt-8 rounded-xl px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 glow-cyan"
+      >
+        Back to Home
+      </Link>
+    </section>
   );
 }
