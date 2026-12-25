@@ -6,7 +6,7 @@ import Certificate from "@/components/Homepage/certificate/Certificate";
 import ResumeSection from "@/components/Homepage/resume/ResumeSection";
 import Projectsection from "@/components/projects/Projectsection";
 import Skills from "@/components/Homepage/Skills/Skills";
-import Footer from "../../components/Footer/page";
+import Footer from "../../components/Footer/Footer";
 
 function HomePage() {
   return (
