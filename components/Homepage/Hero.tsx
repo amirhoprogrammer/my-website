@@ -5,7 +5,7 @@ import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useRef, useState, useEffect } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { Slider } from "@/utils/types";
 
 type HeroProps = {
@@ -62,22 +62,29 @@ export default function Hero({ slides }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden bg-background"
+      className="hero-grid-bg relative w-full overflow-hidden border-b border-border bg-background"
       dir="ltr"
     >
+      {/* Ambient radial glow orbs (JS Mastery style) */}
+      {/* z-[1] = z-1 , w-[42rem] = w-2xl  */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 z-1 h-80 w-2xl -translate-x-1/2 rounded-full bg-[#00f0ff]/15 blur-3xl"
+      />
+      {/* z-[1] = z-1  */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-20 z-1 h-72 w-72 rounded-full bg-[#a855f7]/15 blur-3xl"
+      />
+
       {/* Embla viewport */}
-      <div ref={emblaRef} className="overflow-hidden">
+      <div ref={emblaRef} className="relative z-10 overflow-hidden">
         {/* Embla container */}
         <div className="flex touch-pan-y">
+          {/* h-[28rem] = h-112, h-[31rem] = h-124, h-[36rem] = h-144, h-[44rem] =  h-176,*/}
           {slides.map((slide, index) => (
             <div key={index} className="min-w-0 shrink-0 grow-0 basis-full">
-              <div
-                className="relative h-100 w-full
-                overflow-hidden
-                sm:h-112.5
-                md:h-137.5
-                xl:h-175"
-              >
+              <div className="relative h-112 w-full overflow-hidden sm:h-124 md:h-144 xl:h-176">
                 {/* Background image */}
                 <Image
                   src={slide.imageUrl}
@@ -85,54 +92,45 @@ export default function Hero({ slides }: HeroProps) {
                   fill
                   sizes="100vw"
                   priority={index === 0}
-                  className="object-cover object-center"
+                  className="object-cover object-center opacity-45 mix-blend-luminosity"
                 />
 
-                {/* Dark overlay */}
-                <div
-                  className="absolute inset-0
-                  bg-linear-to-r
-                  from-[#050B1C]/85
-                  via-[#050B1C]/55
-                  to-transparent"
-                />
+                {/* Dark gradient overlay */}
+                {/* bg-gradient-to-r = bg-linear-to-r */}
+                <div className="absolute inset-0 bg-linear-to-r from-[#04060d]/95 via-[#04060d]/75 to-[#04060d]/35" />
 
                 {/* Slide content */}
-                <div
-                  className="w90 relative z-10
-                  flex h-full items-center"
-                >
-                  <div
-                    className="flex max-w-xl
-                    flex-col items-start gap-6"
-                  >
-                    <h1
-                      className="text-3xl font-extrabold
-                      leading-tight text-white
-                      sm:text-4xl md:text-5xl"
-                    >
+                <div className="w90 relative z-10 flex h-full items-center">
+                  <div className="flex max-w-2xl flex-col items-start gap-5">
+                    <span className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#00f0ff]">
+                      <Sparkles className="size-3.5" />
+                      Frontend &amp; Mobile Engineering
+                    </span>
+
+                    <h1 className="text-gradient text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
                       {slide.title}
                     </h1>
 
-                    <p
-                      className="text-base leading-7
-                      text-white/80 md:text-lg"
-                    >
+                    <p className="max-w-xl text-base leading-7 text-slate-300 md:text-lg">
                       {slide.description}
                     </p>
 
-                    {slide.buttonName && slide.link && (
+                    <div className="mt-1 flex flex-wrap items-center gap-3">
+                      {slide.buttonName && slide.link && (
+                        <Link
+                          href={slide.link}
+                          className="bg-brand-gradient glow-cyan inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-[#04060d] transition hover:opacity-95"
+                        >
+                          {slide.buttonName}
+                        </Link>
+                      )}
                       <Link
-                        href={slide.link}
-                        className="inline-flex items-center
-                        justify-center rounded-xl
-                        bg-brand-gradient px-6 py-3
-                        font-semibold text-white
-                        transition hover:opacity-90"
+                        href="#projects"
+                        className="glass-card inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-medium text-foreground transition hover:border-[#00f0ff]/40"
                       >
-                        {slide.buttonName}
+                        Explore Work
                       </Link>
-                    )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -143,46 +141,30 @@ export default function Hero({ slides }: HeroProps) {
 
       {/* Navigation arrows */}
       {slides.length > 1 && (
-        <div
-          className="absolute bottom-8 right-[5%]
-          z-20 flex items-center gap-3"
-        >
+        <div className="absolute bottom-8 right-[5%] z-20 flex items-center gap-3">
           <button
             type="button"
             onClick={scrollPrev}
             aria-label="Previous slide"
-            className="flex size-12 cursor-pointer
-            items-center justify-center
-            rounded-xl border border-border-secondary
-            bg-footer-bg text-white
-            hover:bg-brand-purple hover:border-brand-blue"
+            className="glass-card flex size-11 cursor-pointer items-center justify-center rounded-xl text-white transition hover:border-[#00f0ff]/60 hover:text-[#00f0ff]"
           >
-            {/* hover:border-brand-blue backdrop-blur-md  transition*/}
-            <ArrowLeft size={22} />
+            <ArrowLeft size={20} />
           </button>
 
           <button
             type="button"
             onClick={scrollNext}
             aria-label="Next slide"
-            className="flex size-12 cursor-pointer
-            items-center justify-center
-            rounded-xl border border-border-secondary
-            bg-footer-bg text-white       
-            hover:bg-brand-purple hover:border-brand-blue"
+            className="glass-card flex size-11 cursor-pointer items-center justify-center rounded-xl text-white transition hover:border-[#a855f7]/60 hover:text-[#00f0ff]"
           >
-            {/* hover:border-brand-blue backdrop-blur-md  transition*/}
-            <ArrowRight size={22} />
+            <ArrowRight size={20} />
           </button>
         </div>
       )}
 
       {/* Slide indicator */}
       {slides.length > 1 && (
-        <div
-          className="absolute bottom-10 left-[5%]
-          z-20 flex items-center gap-2"
-        >
+        <div className="absolute bottom-10 left-[5%] z-20 flex items-center gap-2">
           {slides.map((_, index) => (
             <button
               type="button"
@@ -190,13 +172,11 @@ export default function Hero({ slides }: HeroProps) {
               aria-label={`Go to slide ${index + 1}`}
               aria-current={selectedIndex === index ? "true" : undefined}
               onClick={() => emblaApi?.scrollTo(index)}
-              className={`h-2 cursor-pointer rounded-full
-                transition-all duration-300
-                ${
-                  selectedIndex === index
-                    ? "w-8 bg-[#00D5FF]"
-                    : "w-2 bg-white/40 hover:bg-white/70"
-                }`}
+              className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
+                selectedIndex === index
+                  ? "w-8 bg-brand-gradient"
+                  : "w-2 bg-white/30 hover:bg-white/60"
+              }`}
             />
           ))}
         </div>
